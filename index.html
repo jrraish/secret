@@ -3,48 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spider lily</title>
+<title>Merry Christmas, Shanie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
-  html, body { margin: 0; height: 100%; background: #050505; overflow: hidden; }
-  /* the bottom 210px is kept free for the player */
-  video { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 210px); object-fit: contain; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #050505; overflow: hidden; }
+  main { position: relative; display: flex; flex-direction: column; height: 100%; max-width: 560px; margin: auto; }
+  header { padding-top: 62px; text-align: center; z-index: 2; }
+  h1 { font: 400 clamp(36px, 11vw, 52px)/1 "Great Vibes", cursive; color: #f1e3ff;
+       text-shadow: 0 0 10px #b66cff99, 0 0 26px #8a3fd199; }
+  #tap { font: italic 500 16px "Cormorant Garamond", Georgia, serif; color: #e8cf8f;
+         letter-spacing: 2px; height: 20px; margin-top: 4px; }
+
+  #stage { position: relative; flex: 1; min-height: 0; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+          animation: fadein 1.5s ease-in; }
   #loop { visibility: hidden; }
-  #tap { position: absolute; top: 45%; width: 100%; text-align: center; color: #e2c8ff;
-         font: italic 24px Georgia, serif; pointer-events: none; text-shadow: 0 0 8px #000; }
-  #player { position: absolute; right: 5px; bottom: 5px; border: 0; }
+  @keyframes fadein { from { opacity: 0; } }
+
+  footer { display: flex; gap: 8px; padding: 0 8px 8px; height: 208px; z-index: 2; }
+  #card { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
+          text-align: center; padding: 10px; border: 1px solid #d9b76a80; border-radius: 14px;
+          outline: 1px solid #d9b76a40; outline-offset: -6px;
+          background: linear-gradient(160deg, #1d0f2b, #0b0610); }
+  #msg { font: italic 500 clamp(15px, 4.4vw, 21px)/1.35 "Cormorant Garamond", Georgia, serif; color: #fbf4ff; }
+  #box { width: 200px; height: 200px; border-radius: 14px; overflow: hidden; background: #0b0610; }
+  #player { border: 0; }
+
+  body { cursor: pointer; }
+  #card { flex-direction: column; }
+  #from { font: 400 26px "Great Vibes", cursive; color: #e8cf8f; margin-top: 6px; opacity: 0; transition: opacity 1.5s; }
+  #from.show { opacity: 1; }
+  #star { position: absolute; top: 4%; left: -130px; width: 120px; height: 2px; border-radius: 2px; z-index: 3;
+          background: linear-gradient(90deg, transparent, #b98cff, #fff); box-shadow: 0 0 8px #8fb4ff;
+          opacity: 0; pointer-events: none; }
+  #star.go { animation: shoot 1.6s ease-in forwards; }
+  @keyframes shoot { 0% { transform: translate(0, 0) rotate(14deg); opacity: 0; } 15% { opacity: 1; }
+                     100% { transform: translate(720px, 180px) rotate(14deg); opacity: 0; } }
+  footer { flex-direction: column; align-items: center; height: auto; gap: 8px; }
+  #card { flex: none; width: 100%; padding: 0 14px; border: 0; outline: 0; background: none; }
+  #msg { font-size: clamp(17px, 4.8vw, 22px); text-shadow: 0 0 8px #b66cff99; }
+  #from { margin-top: 2px; }
+  #box { flex: none; }
+  /* one pixel font everywhere, to match the letter-built flowers */
+  h1, #tap, #msg, #from { font-family: "Pixelify Sans", monospace; font-style: normal; }
+  h1 { font-weight: 600; font-size: clamp(32px, 10vw, 46px); color: #e6c8ff;
+       text-shadow: 3px 3px 0 #5b2a96, 0 0 14px #b66cff; }
+  #msg { font-size: clamp(16px, 4.4vw, 20px); line-height: 1.45; color: #efe0ff; text-shadow: 2px 2px 0 #3c1a6e; }
+  #from { font-weight: 600; font-size: 21px; color: #c79bff; text-shadow: 2px 2px 0 #3c1a6e, 0 0 10px #8a3fd1; }
+  #tap { font-size: 15px; color: #9fc0ff; }
+  svg { position: absolute; top: 0; left: 0; width: 100%; height: 60px; z-index: 3; overflow: visible; }
+  .bulb { animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { opacity: .45; filter: drop-shadow(0 0 2px currentColor); }
+                    50% { opacity: 1; filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor); } }
 </style>
 </head>
 <body>
-<video id="loop" src="loop.mp4" muted loop playsinline preload="auto"></video>
-<video id="intro" src="intro.mp4" muted playsinline preload="auto"></video>
-<div id="tap">tap to open</div>
-<div id="player"></div>
+<main>
+  <svg id="lights" viewBox="0 0 390 60" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg>
+  <header>
+    <h1>for Shanie</h1>
+    <div id="tap">click to open</div>
+  </header>
+  <div id="stage">
+    <div id="star"></div>
+    <video id="loop" src="loop.mp4" muted loop playsinline preload="auto"></video>
+    <video id="intro" src="intro.mp4" muted autoplay playsinline preload="auto"></video>
+  </div>
+  <footer>
+    <div id="card"><p id="msg">Merry Christmas po shanie, stay pretty and maldita. enjoy your day po!!! ingat ikaw palagi!</p><div id="from">from Riv</div></div>
+    <div id="box"><div id="player"></div></div>
+  </footer>
+</main>
 <script>
-  // PASTE THE YOUTUBE LINK BETWEEN THE QUOTES
-  const SONG = "https://youtu.be/qHD61OR15r0";
+  const SONG_ID = "qHD61OR15r0";
+  const SINGING = 25;  // second of the song where the message is complete
+  const BPM = 80;      // the song's beats per minute: change this to match it
+
+  // two draped strings of bulbs: red, blue, yellow
+  const colors = ["#ff2d55", "#2f7bff", "#ffd60a"];
+  let svg = "", n = 0;
+  for (const x0 of [0, 195]) {
+    svg += `<path d="M${x0} 4 Q${x0 + 97.5} 62 ${x0 + 195} 4" fill="none" stroke="#3d5a40" stroke-width="1.5"/>`;
+    for (let i = 1; i < 8; i++, n++) {
+      const t = i / 8, x = x0 + 195 * t, y = 4 + 116 * t * (1 - t);   // point on the curve
+      svg += `<g transform="translate(${x} ${y})" style="color:${colors[n % 3]}">
+        <rect x="-2" y="0" width="4" height="4" fill="#d9b76a"/>
+        <ellipse class="bulb" cy="9" rx="4" ry="6" fill="currentColor" style="animation-delay:-${(n % 3) * 0.8}s"/></g>`;
+    }
+  }
+  document.getElementById("lights").innerHTML = svg;
 
   const intro = document.getElementById("intro");
   const loop = document.getElementById("loop");
-  const tap = document.getElementById("tap");
-  intro.addEventListener("ended", () => {
-    loop.play().then(() => { loop.style.visibility = "visible"; intro.style.visibility = "hidden"; });
+  const msg = document.getElementById("msg");
+  const letters = Array.from(msg.textContent);
+  const type = n => {      // hidden letters keep their space, so the lines never jump
+    msg.innerHTML = "";
+    msg.append(letters.slice(0, n).join(""));
+    const rest = document.createElement("span");
+    rest.style.visibility = "hidden";
+    rest.textContent = letters.slice(n).join("");
+    msg.append(rest);
+  };
+  type(0);
+  // pace the lights to the song
+  
+  document.querySelectorAll(".bulb").forEach((bulb, i) => {
+    bulb.style.animationDuration = `${120 / BPM}s`;                 // one glow every two beats
+    bulb.style.animationDelay = `-${(i % 3) * 40 / BPM}s`;
   });
 
-  const id = (SONG.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/) || [])[1];
+  let opened = false, started = false, startedAt = 0;
+  // seconds into the song; uses the clock if the song could not play
+  const songTime = () => {
+    const t = ready && player.getCurrentTime ? player.getCurrentTime() : 0;
+    return t > 0 ? t : (performance.now() - startedAt) / 1000;
+  };
+  intro.addEventListener("ended", () => {
+    loop.play().then(() => { loop.style.visibility = "visible"; intro.style.visibility = "hidden"; });
+    if (!started) return;             // the message waits until she opens it
+    let n = 0;
+    const from = songTime();          // finish typing right when the singing starts
+    const typing = setInterval(() => {
+      const share = (songTime() - from) / Math.max(3, SINGING - from);
+      n = Math.max(n, Math.min(letters.length, Math.ceil(share * letters.length)));
+      type(n);
+      if (n >= letters.length) {
+        clearInterval(typing);
+        document.getElementById("from").classList.add("show");
+      }
+    }, 60);
+  });
+
+  function start() {                  // bouquet and song begin together
+    if (started) return;
+    started = true;
+    startedAt = performance.now();
+    document.getElementById("tap").style.visibility = "hidden";
+    loop.pause();
+    loop.currentTime = 0;
+    loop.style.visibility = "hidden";
+    intro.style.visibility = "visible";
+    intro.currentTime = 0;
+    intro.play();
+    const watch = setInterval(() => {   // shooting star as the singing starts
+      if (songTime() >= SINGING) { document.getElementById("star").classList.add("go"); clearInterval(watch); }
+    }, 100);
+  }
+
   let player, ready = false;
   window.onYouTubeIframeAPIReady = () => {
-    if (!id) return;                       // no link yet: flower only
     player = new YT.Player("player", {
-      width: 200, height: 200, videoId: id,
-      playerVars: { playsinline: 1, loop: 1, playlist: id },
-      events: { onReady: () => { ready = true; } }
+      width: 200, height: 200, videoId: SONG_ID,
+      playerVars: { playsinline: 1, loop: 1, playlist: SONG_ID },
+      events: {
+        onReady: () => { ready = true; if (opened) player.playVideo(); },
+        onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) start(); }
+      }
     });
   };
-
   document.addEventListener("click", () => {
-    tap.style.display = "none";
-    (intro.ended ? loop : intro).play();
+    if (opened) return;
+    opened = true;
+    document.getElementById("tap").textContent = "opening…";
     if (ready) player.playVideo();
+    setTimeout(start, 3000);          // open anyway if the song is slow or blocked
   });
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
